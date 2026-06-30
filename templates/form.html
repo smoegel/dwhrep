@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DWHREP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .logo h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    input[type="text"]:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      background: #fff;
+    }
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+    .hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 5px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <h1>DWHREP</h1>
+      <p>Report generator</p>
+    </div>
+    {{if .DBError}}
+    <div style="margin-top:24px;padding:16px;border:1.5px solid #ef4444;border-radius:10px;background:#fef2f2;color:#991b1b;line-height:1.45">
+      <div style="font-weight:700;margin-bottom:8px">Databáza nie je dostupná.</div>
+      <div>{{.DBError}}</div>
+      <div style="margin-top:10px;font-size:13px;color:#7f1d1d">Skontrolujte konfiguráciu a prístupové údaje v config.json. Potom reštartujte aplikáciu.</div>
+    </div>
+    {{else}}
+    <form method="post" action="/periods" style="margin-top:28px" autocomplete="off">
+      <div class="field">
+        <label for="sn">MSISDN</label>
+        <input type="text" id="sn" name="sn" pattern="[+]?[0-9]{9,13}" placeholder="09XXXXXXXX" title="09XXXXXXXX, +4219XXXXXXXXX" required autocomplete="off">
+        <div class="hint">napr. 09XXXXXXXX · +4219XXXXXXXXX</div>
+      </div>
+      <div class="field">
+        <label for="bd">BillDay</label>
+        <input type="text" id="bd" name="bd" pattern="[0-9]{1,2}" placeholder="3" title="1–28">
+        <div class="hint">den v mesiaci (1–28), predvolene dnes</div>
+      </div>
+      <button type="submit" class="btn">Pokračovať</button>
+    </form>
+    {{end}}
+    <div class="footer">DWHREP &copy; 2026 · build {{.AppVersion}}</div>
+  </div>
+</body>
+</html>

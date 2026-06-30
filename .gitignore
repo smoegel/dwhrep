@@ -1,0 +1,8 @@
+config.json
+dwhrep
+trace.log
+*.env
+cgi-bin/
+oracle_go_example/
+dist/
+*.exe

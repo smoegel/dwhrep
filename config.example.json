@@ -1,0 +1,22 @@
+{
+  "database": {
+    "username": "your_username",
+    "password": "your_password_here",
+    "tns": "(DESCRIPTION=(SOURCE_ROUTE=yes)(ADDRESS=(PROTOCOL=TCP)(HOST=dbhost.example.com)(PORT=1521))(ADDRESS=(PROTOCOL=TCP)(Host=dbhost2.example.com)(Port=1521))(CONNECT_DATA=(SERVICE_NAME=YOUR_SERVICE)))",
+    "timeout": 5,
+    "query_timeout": 300,
+    "max_open_conns": 1,
+    "max_idle_conns": 1,
+    "conn_max_lifetime_sec": 600,
+    "conn_max_idle_time_sec": 300
+  },
+  "server": {
+    "listen": "0.0.0.0",
+    "port": 8080
+  },
+  "logging": {
+    "level": "info",
+    "file": "/var/log/dwhrep.log",
+    "log_sql": false
+  }
+}
