@@ -1,0 +1,8 @@
+{
+    "go.toolsEnvVars": {
+        "http_proxy": "http://172.28.164.134:3128",
+        "https_proxy": "http://172.28.164.134:3128",
+        "NO_PROXY": "localhost,172.28.164.134",
+        "GOPROXY": "http://localhost:3128,direct"
+    }
+}
